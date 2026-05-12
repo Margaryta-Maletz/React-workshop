@@ -1,68 +1,59 @@
-import { useState } from 'react'
 import './Rating.css'
 
-export type RatingProps = {
-  max?: number
-  value?: number
-  defaultValue?: number
-  onChange?: (value: number) => void
-  label?: string
-}
+/**
+ * Компонент Rating — звёздочный рейтинг с поддержкой контролируемого
+ * и неконтролируемого режимов.
+ *
+ * Назначение:
+ * - Позволяет пользователю выбрать оценку от 1 до max звёзд.
+ * - Поддерживает наведение (hover) с визуальной подсветкой звёзд.
+ * - Может работать как контролируемый компонент (через value/onChange),
+ *   так и как неконтролируемый (через defaultValue).
+ *
+ * Что должен включать компонент:
+ * 1. Контейнер <section className="rating"> с role="radiogroup" и aria-label,
+ *    равным переданному пропсу `label`.
+ * 2. Заголовок <h3> с текстом из пропса `label`.
+ * 3. Блок звёзд <div className="rating-stars">:
+ *    - Содержит max кнопок-звёзд.
+ *    - Каждая кнопка — <button type="button" role="radio">
+ *      с aria-checked, отражающим выбранное значение.
+ *    - aria-label вида "1 star", "2 stars", ...
+ *    - className="star" или "star active" в зависимости от состояния.
+ *    - Символ ★ для активных и ☆ для неактивных звёзд.
+ *    - Поддержка hover (onMouseEnter/onMouseLeave) и focus/blur.
+ * 4. Подпись <p className="rating-value"> вида "{current} / {max}".
+ *
+ * Пропсы:
+ * - max?: number — количество звёзд (по умолчанию 5).
+ * - value?: number — текущее значение (контролируемый режим).
+ * - defaultValue?: number — начальное значение (неконтролируемый режим, по умолчанию 0).
+ * - onChange?: (value: number) => void — колбэк при выборе значения.
+ * - label?: string — подпись (по умолчанию "Rating").
+ *
+ * Логика:
+ * - Если передан value — компонент работает в контролируемом режиме
+ *   и не изменяет внутренний state.
+ * - При клике вызывается onChange с выбранным значением.
+ * - Hover подсвечивает звёзды до наведённой, не изменяя выбранного значения.
+ *
+ * Требования к доступности (a11y):
+ * - role="radiogroup" у контейнера, role="radio" у каждой звезды.
+ * - aria-checked корректно отражает выбранное значение.
+ * - aria-label у группы и каждой звезды.
+ * - Поддержка фокуса с клавиатуры.
+ *
+ * Требования к стилизации:
+ * - Стили вынесены в отдельный файл Rating.css.
+ *
+ */
 
-function Rating({
-  max = 5,
-  value,
-  defaultValue = 0,
-  onChange,
-  label = 'Rating',
-}: RatingProps) {
-  const isControlled = value !== undefined
-  const [internal, setInternal] = useState(defaultValue)
-  const [hover, setHover] = useState(0)
-  const current = isControlled ? value : internal
-
-  const setValue = (v: number) => {
-    if (!isControlled) setInternal(v)
-    onChange?.(v)
-  }
-
-  const display = hover || current
-
+function Rating() {
   return (
-    <section
-      className="rating"
-      role="radiogroup"
-      aria-label={label}
-    >
-      <h3>{label}</h3>
-      <div className="rating-stars" onMouseLeave={() => setHover(0)}>
-        {Array.from({ length: max }, (_, i) => {
-          const v = i + 1
-          const active = v <= display
-          return (
-            <button
-              key={v}
-              type="button"
-              role="radio"
-              aria-checked={current === v}
-              aria-label={`${v} star${v === 1 ? '' : 's'}`}
-              className={active ? 'star active' : 'star'}
-              onClick={() => setValue(v)}
-              onMouseEnter={() => setHover(v)}
-              onFocus={() => setHover(v)}
-              onBlur={() => setHover(0)}
-            >
-              {active ? '★' : '☆'}
-            </button>
-          )
-        })}
-      </div>
-      <p className="rating-value">
-        {current} / {max}
-      </p>
-    </section>
+    <div>
+      Это RATING
+    </div>
   )
 }
 
 export default Rating
-

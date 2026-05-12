@@ -1,80 +1,71 @@
-import { useState, type FormEvent } from 'react'
 import './TodoList.css'
 
-export type Todo = {
-  id: number
-  text: string
-  done: boolean
-}
-
-let nextId = 1
+/**
+ * Компонент TodoList — список задач с возможностью добавления,
+ * отметки выполнения и удаления.
+ *
+ * Назначение:
+ * - Демонстрирует работу с массивом в состоянии (useState<Todo[]>).
+ * - Используется как учебный пример для отработки TDD-подхода
+ *   на сценариях создания/изменения/удаления элементов.
+ *
+ * Тип данных:
+ * - Todo = { id: number; text: string; done: boolean }.
+ *
+ * Что должен включать компонент:
+ * 1. Семантический контейнер <section className="todo-list">
+ *    с aria-label="Todo list".
+ * 2. Заголовок <h3> с текстом "Todo List".
+ *
+ * 3. Форма добавления задачи <form className="todo-form">:
+ *    - Скрытый визуально <label htmlFor="todo-input"> с текстом "New todo"
+ *      (className="visually-hidden").
+ *    - Поле ввода <input id="todo-input" type="text">
+ *      с placeholder="What needs to be done?".
+ *    - Кнопка <button type="submit"> с текстом "Add".
+ *    - При сабмите формы:
+ *        - предотвращается дефолтное поведение (preventDefault);
+ *        - текст обрезается (trim);
+ *        - если результат пустой — задача не добавляется;
+ *        - иначе добавляется новая задача с уникальным id и done=false,
+ *          поле ввода очищается.
+ *
+ * 4. Отображение списка:
+ *    - Если задач нет — показывается <p className="todo-empty">
+ *      с текстом "No todos yet".
+ *    - Иначе рендерится <ul> со списком задач:
+ *        - <li> с className="done", если задача выполнена.
+ *        - <label> с <input type="checkbox"> и aria-label вида "toggle {text}",
+ *          чекбокс отражает поле done.
+ *        - <span> с текстом задачи.
+ *        - Кнопка <button type="button"> с aria-label вида "remove {text}"
+ *          и символом ✕ для удаления задачи.
+ *
+ * Логика:
+ * - Состояния: todos (массив задач) и text (значение поля ввода).
+ * - toggle(id) — переключает done у задачи с заданным id.
+ * - remove(id) — удаляет задачу с заданным id.
+ * - Уникальные id выдаются монотонно возрастающим счётчиком.
+ *
+ * Требования к доступности (a11y):
+ * - У контейнера задан aria-label.
+ * - У поля ввода есть связанный <label> (через htmlFor/id).
+ * - У чекбоксов и кнопок удаления — осмысленные aria-label.
+ * - Все интерактивные элементы доступны с клавиатуры.
+ *
+ * Требования к стилизации:
+ * - Стили вынесены в отдельный файл TodoList.css.
+ * - Класс "visually-hidden" скрывает label визуально, оставляя его доступным
+ *   для скринридеров.
+ *
+ */
 
 function TodoList() {
-  const [todos, setTodos] = useState<Todo[]>([])
-  const [text, setText] = useState('')
-
-  const handleAdd = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const trimmed = text.trim()
-    if (!trimmed) return
-    setTodos((prev) => [...prev, { id: nextId++, text: trimmed, done: false }])
-    setText('')
-  }
-
-  const toggle = (id: number) =>
-    setTodos((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)),
-    )
-
-  const remove = (id: number) =>
-    setTodos((prev) => prev.filter((t) => t.id !== id))
-
   return (
-    <section className="todo-list" aria-label="Todo list">
-      <h3>Todo List</h3>
-      <form onSubmit={handleAdd} className="todo-form">
-        <label htmlFor="todo-input" className="visually-hidden">
-          New todo
-        </label>
-        <input
-          id="todo-input"
-          type="text"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="What needs to be done?"
-        />
-        <button type="submit">Add</button>
-      </form>
-
-      {todos.length === 0 ? (
-        <p className="todo-empty">No todos yet</p>
-      ) : (
-        <ul>
-          {todos.map((t) => (
-            <li key={t.id} className={t.done ? 'done' : ''}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={t.done}
-                  onChange={() => toggle(t.id)}
-                  aria-label={`toggle ${t.text}`}
-                />
-                <span>{t.text}</span>
-              </label>
-              <button
-                type="button"
-                aria-label={`remove ${t.text}`}
-                onClick={() => remove(t.id)}
-              >
-                ✕
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+    <div>
+      Это TODO LIST
+    </div>
   )
 }
 
 export default TodoList
-
