@@ -1,0 +1,33 @@
+.rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.star {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: #cbd5e1;
+  padding: 0;
+  line-height: 1;
+}
+
+.star.active {
+  color: #f59e0b;
+}
+
+.rating-value {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
