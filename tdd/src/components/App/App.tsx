@@ -1,13 +1,10 @@
-import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from '../AppRoutes/AppRoutes'
 import './App.css'
 
 function App() {
-  return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
-  )
+  // С data-router'ом BrowserRouter больше не нужен:
+  // RouterProvider внутри AppRoutes уже сам предоставляет роутер.
+  return <AppRoutes />
 }
 
 export default App

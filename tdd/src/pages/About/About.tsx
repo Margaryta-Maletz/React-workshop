@@ -1,3 +1,5 @@
+// Анрей
+
 /**
  * Страница About — информационная страница приложения.
  *
@@ -19,9 +21,11 @@
 
 function About() {
   return (
-    <div>
-      Это страница ABOUT
-    </div>
+    <section id="about" data-testid="about">
+      <h1>About</h1>
+      <p>This is a small TDD workshop application built with React and Vite.</p>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos, ducimus?</p>
+    </section>
   )
 }
 

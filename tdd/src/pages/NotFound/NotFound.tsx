@@ -1,3 +1,4 @@
+//Maryna Drob(dromari)
 /**
  * Страница NotFound — страница ошибки 404.
  *
@@ -20,11 +21,15 @@
  *
  */
 
+import { Link } from "react-router-dom"
+
 function NotFound() {
   return (
-    <div>
-      Это страница NOT FOUND
-    </div>
+    <section id="not-found">
+      <h1>404 — Page not found</h1>
+      <p>The page you are looking for does not exist.</p>
+      <Link to="/">Go home</Link>
+    </section>
   )
 }
 

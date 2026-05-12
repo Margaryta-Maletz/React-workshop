@@ -1,1 +1,10 @@
-﻿
+﻿.app-footer{
+    display:flex;
+    background-color: darkgray;
+    color: black;
+    align-items: center;
+}
+
+
+
+
