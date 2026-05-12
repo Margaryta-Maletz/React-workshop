@@ -1,7 +1,6 @@
-import { describe, it } from 'vitest'
-// import { render, screen } from '@testing-library/react'
-// import userEvent from '@testing-library/user-event'
-// import Counter from './Counter'
+import { describe, it } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import Counter from './Counter';
 
 /*
  * Тестирование (Counter.test.tsx):
@@ -20,6 +19,25 @@ import { describe, it } from 'vitest'
 
 describe('Counter', () => {
   it('renders with initial value', () => {
+    render(<Counter initial={1} />);
+    expect(screen.getByTestId('counter-value')).toHaveTextContent('1')
+  })
 
+  it('renders without initial value', () => {
+    render(<Counter />);
+    expect(screen.getByTestId('counter-value')).toHaveTextContent('0')
+  })
+
+  it('', () => {
+    render(<Counter initial={1} step={1}/>);
+    fireEvent.click(screen.getByLabelText('decrement'))
+    expect(screen.getByTestId('counter-value')).toHaveTextContent('0')
+  })
+
+  it('', () => {
+    render(<Counter initial={1} step={1}/>);
+    fireEvent.click(screen.getByLabelText('increment'))
+    expect(screen.getByTestId('counter-value')).toHaveTextContent('2')
   })
 })
+

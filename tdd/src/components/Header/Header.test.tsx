@@ -3,6 +3,8 @@ import { describe, it, expect } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import Header from './Header'
 
+// Михаил
+
 function renderHeader(initialPath = '/') {
   return render(
     <MemoryRouter initialEntries={[initialPath]}>
@@ -22,7 +24,19 @@ function renderHeader(initialPath = '/') {
 
 describe('Header', () => {
   it('renders a banner with main navigation', () => {
+    renderHeader()
 
+    expect(screen.getByRole('banner')).toBeInTheDocument()
+
+    expect(screen.getByRole('navigation', { name: /main navigation/i })).toBeInTheDocument()
+  })
+
+  it('checking for navigation links ("Home", "About")', () => {
+    renderHeader()
+
+    expect(screen.getByRole('link', { name: /home/i })).toHaveAttribute('href', '/')
+
+    expect(screen.getByRole('link', { name: /about/i })).toHaveAttribute('href', '/about')
   })
 })
 

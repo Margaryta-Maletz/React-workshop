@@ -1,5 +1,6 @@
+import { createPortal } from 'react-dom';
 import './Modal.css'
-
+import {useEffect, type ReactNode} from 'react';
 /**
  * Компонент Modal — модальное окно (диалог), отрисовываемое через React Portal.
  *
@@ -44,11 +45,62 @@ import './Modal.css'
  *
  */
 
-function Modal() {
-  return (
-    <div>
-      Это MODAL
-    </div>
+type ModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+  title?: string;
+  children: ReactNode;
+}
+
+function Modal({
+  isOpen,
+  onClose,
+  title,
+  children,
+}: ModalProps) {
+
+useEffect(() => {
+  if (!isOpen){
+    return;
+  }
+
+  const handleKeyDown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape'){
+      onClose();
+    }
+  }
+
+  window.addEventListener('keydown', handleKeyDown)
+
+  return () => {
+    window.removeEventListener('keydown', handleKeyDown);
+  }
+}, [isOpen, onClose])
+
+
+if (!isOpen){
+  return null;
+}
+
+  return createPortal(
+    <div className='modal-backbround' onClick={onClose}>
+      <div className='modal' role="dialog" aria-modal="true" aria-label="Close dialog">
+        
+        {title && (
+          <h2 className='modal-title'>{title}</h2>
+        )}
+
+        <div className='modal-body'>
+          {children}
+        </div>
+
+        <button className='modal-close' onClick={onClose}>
+          Close modal
+        </button>
+
+      </div>
+    </div>,
+    document.body
   )
 }
 

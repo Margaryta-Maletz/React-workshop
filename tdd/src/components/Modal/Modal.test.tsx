@@ -1,8 +1,8 @@
 import { describe, it } from 'vitest'
-// import { render, screen } from '@testing-library/react'
-// import userEvent from '@testing-library/user-event'
-// import { vi } from 'vitest'
-// import Modal from './Modal'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { vi } from 'vitest'
+import Modal from './Modal'
 
 /*
  * Тестирование (Modal.test.tsx):
@@ -24,6 +24,26 @@ import { describe, it } from 'vitest'
 
 describe('Modal', () => {
   it('renders nothing when closed', () => {
+    render(
+      <Modal isOpen={false} onClose={() => {}}>
+        Modal Content
+      </Modal>
+    )
 
+    const dialogModal = screen.getByRole('dialog');
+
+    expect(dialogModal).not.toBeInTheDocument();
+  })
+
+  it('renders dialog when open', () => {
+    render(
+      <Modal isOpen={true} onClose={() => {}}>
+        Modal is opened
+      </Modal>
+    )
+
+    const dialogModal = screen.getByRole('dialog');
+
+    expect(dialogModal).toBeInTheDocument();
   })
 })

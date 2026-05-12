@@ -1,5 +1,7 @@
-import './Counter.css'
+import './Counter.css';
+import { useState } from 'react';
 
+// Yulia
 /**
  * Компонент Counter — простой счётчик с кнопками управления.
  *
@@ -40,11 +42,51 @@ import './Counter.css'
  *
  */
 
-function Counter() {
+function Counter({initial = 0, step=1, label='counter'}) {
+const [value, setValue] = useState(initial);
+
+const increment = () => setValue((prev) => prev + step);
+const decrement = () => setValue((prev) => prev - step);
+const reset = () => setValue(initial);
+
   return (
-    <div>
-      Это COUNTER
-    </div>
+    <section className="counter" aria-label={label}>
+      <h3>{label}</h3>
+      <div className="counter-controls">
+      <button 
+        onClick={decrement}
+        aria-label="decrement"
+        type="button"
+      >
+        -
+      </button>
+      
+       <span 
+       className="counter-value"
+       data-testid="counter-value"
+       > 
+       {value}
+       </span>  
+
+      <button 
+        onClick={increment}
+        aria-label="increment"
+        type="button"
+      >
+        +
+      </button>
+      </div>
+      
+      <button 
+        className="counter-reset"
+        onClick={reset}
+        aria-label="reset"
+        type="button"
+      >
+        Reset
+      </button>
+      
+    </section>
   )
 }
 
