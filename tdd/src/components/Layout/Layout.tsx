@@ -1,29 +1,17 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import './Layout.css'
+import { Outlet } from 'react-router-dom'
+import Header from '../Header/Header'
+import Footer from '../Footer/Footer'
 
 function Layout() {
   return (
     <>
-      <header className="app-header">
-        <nav aria-label="Main navigation">
-          <ul className="nav-list">
-            <li>
-              <NavLink to="/" end>
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/about">About</NavLink>
-            </li>
-          </ul>
-        </nav>
-      </header>
+      <Header />
       <main>
         <Outlet />
       </main>
+      <Footer />
     </>
   )
 }
 
 export default Layout
-
