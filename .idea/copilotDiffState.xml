@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/tdd/src/components/App/App.test.tsx">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/tdd/src/components/App/App.test.tsx" />
+              <option name="originalContent" value="import { render, screen } from '@testing-library/react'&#10;import userEvent from '@testing-library/user-event'&#10;import { describe, it, expect } from 'vitest'&#10;import App from '../App'&#10;&#10;describe('App', () =&gt; {&#10;  it('renders the Get started heading', () =&gt; {&#10;    render(&lt;App /&gt;)&#10;    expect(&#10;      screen.getByRole('heading', { name: /get started/i }),&#10;    ).toBeInTheDocument()&#10;  })&#10;&#10;  it('increments the counter on click', async () =&gt; {&#10;    const user = userEvent.setup()&#10;    render(&lt;App /&gt;)&#10;    const button = screen.getByRole('button', { name: /count is 0/i })&#10;    await user.click(button)&#10;    expect(&#10;      screen.getByRole('button', { name: /count is 1/i }),&#10;    ).toBeInTheDocument()&#10;  })&#10;})&#10;&#10;" />
+              <option name="updatedContent" value="import { render, screen } from '@testing-library/react'&#13;&#10;import userEvent from '@testing-library/user-event'&#13;&#10;import { describe, it, expect } from 'vitest'&#13;&#10;import App from './App'&#13;&#10;&#13;&#10;describe('App', () =&gt; {&#13;&#10;  it('renders the Get started heading', () =&gt; {&#13;&#10;    render(&lt;App /&gt;)&#13;&#10;    expect(&#13;&#10;      screen.getByRole('heading', { name: /get started/i }),&#13;&#10;    ).toBeInTheDocument()&#13;&#10;  })&#13;&#10;&#13;&#10;  it('increments the counter on click', async () =&gt; {&#13;&#10;    const user = userEvent.setup()&#13;&#10;    render(&lt;App /&gt;)&#13;&#10;    const button = screen.getByRole('button', { name: /count is 0/i })&#13;&#10;    await user.click(button)&#13;&#10;    expect(&#13;&#10;      screen.getByRole('button', { name: /count is 1/i }),&#13;&#10;    ).toBeInTheDocument()&#13;&#10;  })&#13;&#10;})&#13;&#10;&#13;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
