@@ -83,7 +83,7 @@ if (!isOpen){
 }
 
   return createPortal(
-    <div className='modal-backbround' onClick={onClose}>
+    <div className='modal-background' onClick={onClose}>
       <div className='modal' role="dialog" aria-modal="true" aria-label="Close dialog">
         
         {title && (

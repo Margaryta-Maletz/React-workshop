@@ -1,7 +1,5 @@
 import { describe, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { vi } from 'vitest'
 import Modal from './Modal'
 
 /*
@@ -30,7 +28,7 @@ describe('Modal', () => {
       </Modal>
     )
 
-    const dialogModal = screen.getByRole('dialog');
+    const dialogModal = screen.queryByRole('dialog');
 
     expect(dialogModal).not.toBeInTheDocument();
   })

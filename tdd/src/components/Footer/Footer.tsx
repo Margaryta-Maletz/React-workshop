@@ -1,5 +1,3 @@
-      Это FOOTER
-      <footer/>
 import './Footer.css'
 
 /**NickKool
@@ -54,7 +52,7 @@ export type FooterProps = {
   year?: number
 }
 
-const DEFAULT_LINKS: FooterLink[] = [
+export const DEFAULT_LINKS: FooterLink[] = [
   { label: 'Project on GitHub', href: 'https://github.com/' },
   { label: 'Report an issue', href: 'https://github.com/issues' },
 ]

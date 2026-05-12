@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import Footer from './Footer'
+import Footer, {DEFAULT_LINKS} from './Footer'
 
 /*
  * Тестирование (Footer.test.tsx):
@@ -26,7 +26,7 @@ describe('Footer', () => {
   it('renders the footer without error', () => {
     render(<Footer/>);
     const footer = screen.getByRole('contentinfo')
-    expect(footer.tagName).toBe('footer');
+    expect(footer.tagName).toBe('FOOTER');
   })
   it('renders the nav with arial-label', () => {
     render(<Footer/>);
@@ -37,10 +37,10 @@ describe('Footer', () => {
     render(<Footer/>);
     const links = screen.getAllByRole('link');
 
-    links.forEach(link=>{
-      expect(link).toHaveAttribute ('href','github.com')
+    links.forEach((link, i)=>{
+      expect(link).toHaveAttribute ('href', DEFAULT_LINKS[i].href)
       expect(link).toHaveAttribute ('target','_blank')
-      expect(rel).toHaveAttribute ('rel','noopener')
+      expect(link).toHaveAttribute ('rel','noopener noreferrer')
     }
     )
   })

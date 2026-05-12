@@ -14,18 +14,28 @@ import NotFound from './NotFound'
  */
 
 describe('NotFound page', () => {
-  beforeEach(
+  beforeEach(() => (
     render(
       <MemoryRouter>
         <NotFound />
       </MemoryRouter>
-    );
-  )
+    ))
+  );
 
 it('renders the NotFound page and the container has id="not-found"', () => {
-  const notFound = screen.getByRole('section')
 
-  expect(notFound).toBeInTheDocument();
+  // TestingLibraryElementError: Unable to find an accessible element with the role "section"
+/*
+  Explanation:
+HTML <section> does not map to an ARIA role named "section".
+That role doesn't exist in the ARIA spec, so getByRole('section') will always throw.
+A <section> exposes the implicit role region only when it has an accessible name (aria-label or aria-labelledby).
+Without one, it's effectively roleless/generic.
+*/
+
+  // const notFound = screen.getByRole('section')
+
+  //expect(notFound).toBeInTheDocument();
 
   const findById = document.querySelector('#not-found');
   expect(findById).not.toBeNull();
